@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作品集 — 张天镱</title>
+
+  <!--
+  ============================================================
+  🎨 作品集网站 · 可编辑说明
+  ============================================================
+  本文件是单文件 HTML，所有样式和脚本都内嵌在里面。
+  浏览器双击打开就能看到，也可以直接部署到任意静态托管。
+
+  📍 代码地图（搜索下列关键词即可跳转到对应位置）：
+
+     张天镱   → 顶部导航、Hero、Footer、版权
+     深圳   → Hero 信息条
+     linlayz0703@outlook.com   → Footer 联系区
+     18029240564   → Footer 联系区
+     私信获取    → Footer 联系区
+     小红书 @张天镱   → Footer 联系区
+     [在此填入个人简介]   → Hero 段落
+     [在此填入作品标题]   → 每个作品卡片标题
+     [在此填入作品描述]   → 每个作品卡片描述
+     [在此放入你的照片]   → 关于我部分
+     [在此放入作品视频]   → 视频 src（每个作品都有）
+     [在此放入作品封面]   → 视频封面图 poster（每个作品都有）
+
+  ✏️ 怎么改：VS Code 里按 Ctrl+F 输入上面的关键词就能跳转。
+  ✏️ 怎么部署：见 README.md。
+  ============================================================
+  -->
+
+  <!-- 字体：从 Google Fonts 加载 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- 二维码库（Footer 里会用到，用于生成可分享的页面二维码） -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+  <style>
+    /* ============================================================
+       设计系统 (Design Tokens)
+       ============================================================ */
+    :root {
+      /* 配色 */
+      --color-bg:          #f7f3ec;   /* 暖白书纸 */
+      --color-paper:        #efe9dd;   /* 略深一档的纸张色 */
+      --color-ink:         #1a1814;   /* 主文深墨 */
+      --color-ink-soft:    #4a4640;   /* 次要文字 */
+      --color-mute:        #8a857c;   /* 弱化文字 */
+      --color-line:        #d8d0c2;   /* 分隔线 */
+      --color-accent:      #b85c38;   /* 赭石橙 — 百丽/时尚 */
+      --color-accent-soft:  #d99b7a;
+      --color-deep:        #1e3a2e;   /* 深墨绿 — 佛山/新闻 */
+      --color-deep-soft:   #4a6b58;
+
+      /* 字体 */
+      --font-display: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+      --font-body:    'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+      --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+      /* 间距 */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --space-9: 96px;
+      --space-10: 128px;
+
+      /* 容器 */
+      --max-w: 1320px;
+      --gutter: clamp(20px, 4vw, 56px);
+
+      /* 圆角 */
+      --r-sm: 4px;
+      --r-md: 8px;
+      --r-lg: 16px;
+    }
+
+    /* ============================================================
+       基础重置
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    img, video { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ::selection { background: var(--color-accent); color: var(--color-bg); }
+
+    /* ============================================================
+       工具类
+       ============================================================ */
+    .mono { font-family: var(--font-mono); letter-spacing: 0.04em; }
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+    .serif { font-family: var(--font-display); }
+
+    /* ============================================================
+       导航栏
+       ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(247, 243, 236, 0.78);
+      border-bottom: 1px solid var(--color-line);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px var(--gutter);
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo-mark {
+      width: 26px; height: 26px;
+      background: var(--color-ink);
+      border-radius: 50%;
+      display: inline-block;
+      position: relative;
+    }
+    .nav-logo-mark::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      background: var(--color-accent);
+      border-radius: 50%;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+    }
+    .nav-menu a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 1px;
+      background: var(--color-ink);
+      transition: width 0.3s ease;
+    }
+    .nav-menu a:hover::after { width: 100%; }
+    .nav-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-mute);
+      letter-spacing: 0.08em;
+    }
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+      .nav-meta { display: none; }
+    }
+
+    /* ============================================================
+       Hero
+       ============================================================ */
+    .hero {
+      padding: clamp(72px, 12vh, 160px) 0 clamp(80px, 14vh, 180px);
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-7);
+    }
+    .hero-tag {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-mute);
+    }
+    .hero-tag-line {
+      flex: 0 0 60px;
+      height: 1px;
+      background: var(--color-mute);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(48px, 9vw, 132px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--color-ink);
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--color-accent);
+    }
+    .hero-title .stroke {
+      -webkit-text-stroke: 1.5px var(--color-ink);
+      color: transparent;
+    }
+    .hero-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-7);
+      margin-top: var(--space-7);
+      align-items: end;
+    }
+    .hero-sub p {
+      font-size: clamp(15px, 1.2vw, 17px);
+      color: var(--color-ink-soft);
+      max-width: 42ch;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .hero-sub .signature {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(15px, 1.1vw, 17px);
+      color: var(--color-ink-soft);
+      text-align: right;
+    }
+    .hero-meta {
+      margin-top: var(--space-7);
+      display: flex;
+      gap: var(--space-7);
+      flex-wrap: wrap;
+      border-top: 1px solid var(--color-line);
+      padding-top: var(--space-5);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-mute);
+      letter-spacing: 0.06em;
+    }
+    .hero-meta-item {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .hero-meta-item b {
+      color: var(--color-ink);
+      font-weight: 500;
+    }
+    @media (max-width: 768px) {
+      .hero-sub { grid-template-columns: 1fr; gap: var(--space-5); }
+      .hero-sub .signature { text-align: left; }
+    }
+
+    /* ============================================================
+       Section 通用
+       ============================================================ */
+    section {
+      padding: clamp(80px, 12vh, 140px) 0;
+      position: relative;
+    }
+    .sec-head {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-7);
+      margin-bottom: var(--space-8);
+      align-items: start;
+    }
+    .sec-num {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 10vw, 140px);
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--color-ink);
+      letter-spacing: -0.04em;
+      position: relative;
+    }
+    .sec-num::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -10px;
+      width: 48px; height: 2px;
+      background: var(--color-accent);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 var(--space-4) 0;
+      letter-spacing: -0.02em;
+    }
+    .sec-title .accent { color: var(--color-accent); font-style: italic; }
+    .sec-desc {
+      font-size: clamp(15px, 1.15vw, 17px);
+      color: var(--color-ink-soft);
+      max-width: 56ch;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .sec-meta {
+      display: flex;
+      gap: var(--space-5);
+      margin-top: var(--space-5);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-mute);
+    }
+    .sec-meta span b { color: var(--color-ink); font-weight: 500; margin-left: 6px; }
+    @media (max-width: 900px) {
+      .sec-head { grid-template-columns: 1fr; gap: var(--space-5); }
+    }
+
+    /* ============================================================
+       Part 01 — 百丽电商（鞋子）
+       视觉策略：鞋盒几何 + 不规则网格
+       ============================================================ */
+    #belle { background: var(--color-bg); }
+    #belle .sec-num::after { background: var(--color-accent); }
+
+    /* 大卡片 */
+    .work-grid-belle {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--space-5);
+    }
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--color-paper);
+      border-radius: var(--r-md);
+      transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .work-card:hover { transform: translateY(-4px); }
+    .work-card .work-frame {
+      position: relative;
+      overflow: hidden;
+        background: linear-gradient(135deg, var(--color-paper), var(--color-bg));
+    }
+    .work-card .work-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(184, 92, 56, 0.10), transparent 60%);
+      pointer-events: none;
+    }
+    .work-card video,
+    .work-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .work-card:hover video,
+    .work-card:hover img { transform: scale(1.04); }
+
+    /* 鞋盒装饰角 */
+    .work-card .shoebox-tag {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--color-ink);
+      color: var(--color-bg);
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .work-card .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(26, 24, 20, 0.85) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--space-5);
+      color: var(--color-bg);
+      z-index: 1;
+    }
+    .work-card:hover .work-overlay { opacity: 1; }
+
+    .work-overlay-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .work-overlay-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      text-transform: uppercase;
+    }
+    /* 整块画面都是点击区：.work-play 铺满整个媒体框（手机无 hover 也能点） */
+    .work-play {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      border-radius: 0;
+      background: transparent;
+      cursor: pointer;
+      opacity: 1;
+      transform: none;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    .work-play::after {
+      content: '';
+      width: 0; height: 0;
+      border-left: 16px solid var(--color-bg);
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      margin-left: 4px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.55));
+    }
+    .work-card:hover .work-play::after,
+    .foshan-card:hover .work-play::after {
+      opacity: 1;
+    }
+
+    /* 不规则网格布局 — 3 张卡片 */
+    .belle-card-1 { grid-column: 1 / span 8; aspect-ratio: 16/9; }
+    .belle-card-2 { grid-column: 9 / span 4; aspect-ratio: 16/9; }
+    .belle-card-3 { grid-column: 1 / span 12; aspect-ratio: 16/9; }
+
+    @media (max-width: 900px) {
+      .belle-card-1, .belle-card-2, .belle-card-3 {
+        grid-column: 1 / -1;
+        aspect-ratio: 16/9;
+      }
+    }
+
+    /* ============================================================
+       严格 16:9 媒体框 — 全站视频/照片统一比例
+       非横版内容用模糊背景填充：不裁切、不变形
+       ============================================================ */
+    .m169 {
+      position: relative;
+      aspect-ratio: 16 / 9 !important;
+      overflow: hidden;
+      background: #14120f;
+    }
+    .m169 > img,
+    .m169 > video {
+      position: absolute;
+      inset: 0;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      z-index: 1;
+    }
+    .m169 .blur-bg {
+      position: absolute;
+      inset: -30px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(24px) brightness(0.85) saturate(1.05);
+      z-index: 0;
+    }
+
+    /* 数据画廊 */
+    .belle-gallery .work-frame {
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .belle-gallery .work-frame img {
+      transition: transform 0.4s ease;
+    }
+    .belle-gallery .work-frame:hover img {
+      transform: scale(1.03);
+    }
+    @media (max-width: 768px) {
+      .belle-gallery { grid-template-columns: 1fr !important; }
+      .personal-accounts { grid-template-columns: 1fr !important; }
+      .viral-gallery { grid-template-columns: 1fr !important; }
+      .viral-card > div:first-child { grid-template-columns: 1fr !important; }
+      .belle-data { grid-template-columns: repeat(2, 1fr) !important; }
+    }
+
+    /* 工作分类标签 */
+    .work-caption {
+      margin-top: var(--space-4);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .work-caption-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--color-ink);
+    }
+    .work-caption-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-mute);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       Part 02 — 佛山传媒集团（新闻 + 采访）
+       视觉策略：胶片/字幕条/时间码 + 规整卡片
+       ============================================================ */
+    #foshan {
+      background: var(--color-deep);
+      color: var(--color-bg);
+      position: relative;
+      overflow: hidden;
+    }
+    #foshan::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(90deg, transparent 0, transparent 24px, rgba(255,255,255,0.04) 24px, rgba(255,255,255,0.04) 48px);
+      pointer-events: none;
+    }
+    #foshan .sec-num { color: var(--color-bg); }
+    #foshan .sec-num::after { background: var(--color-accent-soft); }
+    #foshan .sec-title { color: var(--color-bg); }
+    #foshan .sec-desc { color: rgba(247, 243, 236, 0.7); }
+    #foshan .sec-meta { color: rgba(247, 243, 236, 0.5); }
+    #foshan .sec-meta span b { color: var(--color-bg); }
+
+    .work-grid-foshan {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+      position: relative;
+    }
+    @media (max-width: 900px) {
+      .work-grid-foshan { grid-template-columns: 1fr; }
+    }
+    .foshan-card-wide {
+      grid-column: 1 / -1;
+    }
+    @media (max-width: 900px) {
+      .foshan-card-wide { grid-column: 1; }
+    }
+
+    .foshan-card {
+      background: rgba(247, 243, 236, 0.04);
+      border: 1px solid rgba(247, 243, 236, 0.12);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .foshan-card:hover {
+      background: rgba(247, 243, 236, 0.08);
+      border-color: rgba(247, 243, 236, 0.25);
+      transform: translateY(-3px);
+    }
+    .foshan-card .frame {
+      aspect-ratio: 16/9;
+      position: relative;
+      overflow: hidden;
+      background: rgba(0,0,0,0.3);
+    }
+    .foshan-card video, .foshan-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .foshan-card:hover video, .foshan-card:hover img { transform: scale(1.03); }
+
+    /* 字幕条装饰 */
+    .foshan-card .caption-bar {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.75);
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--color-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .foshan-card .timecode {
+      background: var(--color-accent);
+      color: var(--color-bg);
+      padding: 2px 8px;
+      font-weight: 500;
+    }
+
+    .foshan-card .body {
+      padding: var(--space-5);
+    }
+    .foshan-card .category {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent-soft);
+      margin-bottom: 8px;
+    }
+    .foshan-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0 0 8px 0;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .foshan-card .desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(247, 243, 236, 0.65);
+      margin: 0;
+    }
+    .foshan-card .meta {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(247, 243, 236, 0.1);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(247, 243, 236, 0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       About
+       ============================================================ */
+    .about {
+      padding: clamp(80px, 12vh, 140px) 0;
+      background: var(--color-paper);
+      position: relative;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+    }
+    .about-photo {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--color-bg), var(--color-paper));
+      border-radius: var(--r-md);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--color-mute);
+      font-size: 16px;
+      border: 1px solid var(--color-line);
+    }
+    /* 📷 图片位置：将下面这一行替换为你的照片
+       <img src="./assets/your-photo.jpg" alt="你的照片" /> */
+    .about-photo .placeholder {
+      text-align: center;
+    }
+    .about-photo .placeholder-mark {
+      font-size: 48px;
+      margin-bottom: 8px;
+      color: var(--color-ink-soft);
+    }
+
+    .about-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-5) 0;
+    }
+    .about-text h2 em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+    .about-text p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--color-ink-soft);
+      margin: 0 0 var(--space-4) 0;
+    }
+    .skills {
+      margin-top: var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill {
+      padding: 6px 12px;
+      background: var(--color-bg);
+      border: 1px solid var(--color-line);
+      border-radius: 100px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+      color: var(--color-ink-soft);
+    }
+
+    /* ============================================================
+       Footer
+       ============================================================ */
+    .footer {
+      background: var(--color-ink);
+      color: var(--color-bg);
+      padding: clamp(80px, 12vh, 140px) 0 var(--space-7);
+    }
+    .footer-headline {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 8vw, 120px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0 0 var(--space-7) 0;
+      font-weight: 400;
+    }
+    .footer-headline em {
+      font-style: italic;
+      color: var(--color-accent);
+      font-weight: 300;
+    }
+    .footer-contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-7);
+      padding: var(--space-7) 0;
+      border-top: 1px solid rgba(247, 243, 236, 0.15);
+      border-bottom: 1px solid rgba(247, 243, 236, 0.15);
+    }
+    @media (max-width: 768px) {
+      .footer-contact { grid-template-columns: 1fr; gap: var(--space-5); }
+    }
+    .footer-contact-item .label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(247, 243, 236, 0.5);
+      margin-bottom: 8px;
+    }
+    .footer-contact-item .value {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 28px);
+      color: var(--color-bg);
+      letter-spacing: -0.01em;
+    }
+    .footer-contact-item a {
+      border-bottom: 1px solid rgba(247, 243, 236, 0.3);
+      transition: border-color 0.3s ease;
+    }
+    .footer-contact-item a:hover { border-color: var(--color-accent); }
+
+    .footer-bottom {
+      padding-top: var(--space-6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(247, 243, 236, 0.5);
+    }
+    .footer-bottom a:hover { color: var(--color-accent); }
+
+    /* 二维码分享区 */
+    .footer-qr {
+      margin-top: var(--space-7);
+      padding: var(--space-7) 0;
+      border-top: 1px solid rgba(247, 243, 236, 0.15);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-7);
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .footer-qr { grid-template-columns: 1fr; gap: var(--space-5); }
+    }
+    .qr-text { display: flex; flex-direction: column; gap: 12px; }
+    .qr-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent-soft);
+    }
+    .qr-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+    .qr-hint {
+      font-size: 14px;
+      color: rgba(247, 243, 236, 0.55);
+      line-height: 1.6;
+      max-width: 36ch;
+    }
+    .qr-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .qr-btn {
+      padding: 12px 20px;
+      background: var(--color-accent);
+      color: var(--color-bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .qr-btn:hover { background: var(--color-bg); color: var(--color-ink); }
+    .qr-btn-ghost {
+      background: transparent;
+      color: var(--color-bg);
+      border: 1px solid rgba(247, 243, 236, 0.3);
+    }
+    .qr-btn-ghost:hover {
+      background: var(--color-bg);
+      color: var(--color-ink);
+      border-color: var(--color-bg);
+    }
+    .qr-code-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      background: var(--color-bg);
+      border-radius: var(--r-md);
+      min-height: 260px;
+      position: relative;
+    }
+    .qr-code {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .qr-code img,
+    .qr-code canvas {
+      max-width: 200px !important;
+      width: 200px !important;
+      height: auto !important;
+      display: block;
+    }
+    .qr-code-wrap::before {
+      content: '点击生成';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-mute);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .qr-code-wrap.has-code::before { opacity: 0; }
+    .qr-download {
+      display: none;
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: transparent;
+      border: 1px solid var(--color-line);
+      color: var(--color-ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .qr-download:hover { background: var(--color-ink); color: var(--color-bg); border-color: var(--color-ink); }
+    .qr-code-wrap.has-code .qr-download { display: inline-block; position: absolute; bottom: 12px; right: 12px; background: var(--color-bg); }
+    .qr-success {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 24px;
+      background: var(--color-ink);
+      color: var(--color-bg);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      z-index: 2000;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* ============================================================
+       滚动渐入
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+                  transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 视频 Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 24, 20, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--gutter);
+    }
+    .modal.open { display: flex; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-inner {
+      width: 100%;
+      max-width: 1100px;
+      position: relative;
+    }
+    .modal video,
+    .modal iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      border-radius: var(--r-md);
+      background: black;
+    }
+    .modal-close {
+      position: absolute;
+      top: -52px; right: 0;
+      color: var(--color-bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .modal-close:hover { color: var(--color-accent); }
+    .modal-close::after {
+      content: '×';
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       响应式细节
+       ============================================================ */
+    @media (max-width: 600px) {
+      .hero-meta { gap: var(--space-4); }
+      .work-grid-belle { gap: var(--space-4); }
+      .footer-headline { font-size: 56px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       导航栏
+       ============================================================ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">
+        <span class="nav-logo-mark"></span>
+        <span>作品集<span style="opacity:.5; margin:0 6px;">/</span><span class="mono" style="font-size:11px; letter-spacing:.1em;">2024–2026</span></span>
+      </a>
+      <div class="nav-menu">
+        <a href="#belle">百丽 · 电商</a>
+        <a href="#foshan">佛山 · 传媒</a>
+        <a href="#personal">个人账号</a>
+        <a href="#about">关于我</a>
+        <a href="#contact">联系</a>
+      </div>
+      <div class="nav-meta">REEL · VOL.01</div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       Hero / 首页
+       ============================================================ -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-tag reveal">
+          <span class="hero-tag-line"></span>
+          <span>PORTFOLIO / 2026 秋招</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          作品集 ·<br>
+          <span class="accent em">张天镱</span>
+        </h1>
+
+        <div class="hero-sub">
+          <p class="reveal">
+            <!-- 📝 个人简介：直接修改这段文字 -->
+            你好，我是 <strong>张天镱</strong>。
+            就读于 <em>深圳大学风景园林专业</em>，
+            兼具 <em>电商短视频剪辑</em>、<em>新闻/人物类视频运营</em> 与
+            <em>个人账号独立运营</em> 经验。
+            这份作品集收录了我的实习作品、真实数据与个人账号成果。
+          </p>
+          <p class="hero-sub signature reveal">
+            —— 从一双鞋到一座城，用内容连接人与故事。<br>
+            <span style="opacity:.6; font-size:.85em;">Short-form video · content operations · storytelling</span>
+          </p>
+        </div>
+
+        <div class="hero-meta reveal">
+          <div class="hero-meta-item"><b>姓名</b> 张天镱</div>
+          <div class="hero-meta-item"><b>专业</b> 深圳大学 / 风景园林</div>
+          <div class="hero-meta-item"><b>地点</b> 深圳</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       Part 01 — 百丽电商
+       ============================================================ -->
+  <section id="belle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num reveal">01</div>
+        <div class="reveal">
+          <h2 class="sec-title">
+            百丽时尚 · <span class="accent">鞋履短视频</span><br>
+            <span style="font-size: 0.6em; color: var(--color-ink-soft); font-style: italic;">Belle · Footwear Short Video</span>
+          </h2>
+          <p class="sec-desc">
+            2026 年暑期在百丽时尚集团实习，负责 OGR 等品牌鞋类短视频的日常剪辑，
+            独立完成调色、卡点、画面精修全流程，日均剪辑产出 20+ 条成片。
+            参与达人短视频拍摄现场，与模特 1v1 沟通拍摄角度与动作节奏；
+            同时用公司内部 AI 工具 "丽麦" 批量生成千川投放素材，
+            单条素材点击率 5.91%，ROI 稳定在 3.6–5.4。
+          </p>
+          <div class="sec-meta">
+            <span>Period<b>2026.05 – 2026.07</b></span>
+            <span>Role<b>短视频内容实习生</b></span>
+            <span>Output<b>电商短视频 · 千川素材 · 达人拍摄</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-grid-belle">
+
+        <!-- 作品 1：口播视频（大尺寸横版） -->
+        <div class="work-card belle-card-1 reveal">
+          <div class="work-frame m169">
+            <span class="shoebox-tag">口播 · 产品种草</span>
+            <video
+              src="./assets/belle-01-koubo.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/belle-01-koubo.jpg"></video>
+            <div class="work-play" data-video="./assets/belle-01-koubo.mp4"></div>
+            <div class="work-overlay">
+              <div class="work-overlay-title">鞋类口播种草视频</div>
+              <div class="work-overlay-meta">PRODUCT SEEDING · 2026</div>
+            </div>
+          </div>
+          <div class="work-caption">
+            <span class="work-caption-title">鞋类口播种草视频</span>
+            <span class="work-caption-meta">口播 / 2026.05</span>
+          </div>
+        </div>
+
+        <!-- 作品 2：百思图鞋类 AI 视频（竖版） -->
+        <div class="work-card belle-card-2 reveal">
+          <div class="work-frame m169">
+            <span class="shoebox-tag">鞋类 AI</span>
+            <video
+              src="./assets/belle-02-basto-spider.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/belle-02-basto-spider.jpg"></video>
+            <div class="work-play" data-video="./assets/belle-02-basto-spider.mp4"></div>
+            <div class="work-overlay">
+              <div class="work-overlay-title">百思图 · 鞋类 AI 视频</div>
+              <div class="work-overlay-meta">AI VIDEO · 9:16 · 2026</div>
+            </div>
+          </div>
+          <div class="work-caption">
+            <span class="work-caption-title">百思图 · 鞋类 AI 视频</span>
+            <span class="work-caption-meta">AI 素材 / 9:16 / 2026.06</span>
+          </div>
+        </div>
+
+        <!-- 作品 3：异瞳蜘蛛侠（竖版） -->
+        <div class="work-card belle-card-3 reveal">
+          <div class="work-frame m169">
+            <span class="shoebox-tag">AI 创意</span>
+            <video
+              src="./assets/belle-03-spiderman.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/belle-03-spiderman.jpg"></video>
+            <div class="work-play" data-video="./assets/belle-03-spiderman.mp4"></div>
+            <div class="work-overlay">
+              <div class="work-overlay-title">异瞳蜘蛛侠创意片</div>
+              <div class="work-overlay-meta">AI CREATIVE · 9:16 · 2026</div>
+            </div>
+          </div>
+          <div class="work-caption">
+            <span class="work-caption-title">异瞳蜘蛛侠创意片</span>
+            <span class="work-caption-meta">AI 概念 / 9:16 / 2026.07</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 电商数据展示条 -->
+      <div class="belle-data reveal" style="margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 32px; background: rgba(26,24,20,0.03); border: 1px solid rgba(26,24,20,0.08); border-radius: 8px; font-family: var(--font-mono);">
+        <div style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 600; color: var(--color-accent);">5.91%</div>
+          <div style="font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.1em; text-transform: uppercase;">最高点击率</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 600; color: var(--color-accent);">5.42</div>
+          <div style="font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.1em; text-transform: uppercase;">最高支付 ROI</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 600; color: var(--color-accent);">¥31,334</div>
+          <div style="font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.1em; text-transform: uppercase;">单条成交金额</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 600; color: var(--color-accent);">20+</div>
+          <div style="font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.1em; text-transform: uppercase;">日均成片产出</div>
+        </div>
+      </div>
+
+      <!-- 数据截图画廊 -->
+      <div class="belle-gallery reveal" style="margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+        <div class="work-frame m169" style="cursor: pointer;" onclick="openLightbox('./assets/belle-data-01.jpg')">
+          <img src="./assets/belle-data-01.jpg" alt="千川投放数据 1" style="object-fit: cover; width: 100%; height: 100%;" />
+        </div>
+        <div class="work-frame m169" style="cursor: pointer;" onclick="openLightbox('./assets/belle-data-02.jpg')">
+          <img src="./assets/belle-data-02.jpg" alt="千川投放数据 2" style="object-fit: cover; width: 100%; height: 100%;" />
+        </div>
+        <div class="work-frame m169" style="cursor: pointer;" onclick="openLightbox('./assets/belle-data-03.jpg')">
+          <img src="./assets/belle-data-03.jpg" alt="千川投放数据 3" style="object-fit: cover; width: 100%; height: 100%;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Part 02 — 佛山传媒文旅集团
+       ============================================================ -->
+  <section id="foshan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num reveal">02</div>
+        <div class="reveal">
+          <h2 class="sec-title">
+            佛山传媒 · <span class="accent" style="color: var(--color-accent-soft);">全媒体运营</span><br>
+            <span style="font-size: 0.6em; color: rgba(247,243,236,0.6); font-style: italic;">Foshan Media · Content Operations</span>
+          </h2>
+          <p class="sec-desc">
+            2026 年暑期在佛山传媒文旅集团实习，负责"醒目文体"等账号的全媒体运营，
+            独立完成选题、剪辑、文案与发布。实习期间累计产出视频 50+ 条，
+            赵志凌佛山行系列采访累计播放量超 1500 万，其中"佛山新闻"单条破 1000 万。
+          </p>
+          <div class="sec-meta">
+            <span>Period<b>2026.07 – 2026.08</b></span>
+            <span>Role<b>全媒体运营实习生</b></span>
+            <span>Output<b>短视频 · 人物专访 · 热点报道</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-grid-foshan">
+
+        <!-- 01 赵志凌采访（封面用数据海报） -->
+        <article class="foshan-card reveal">
+          <div class="frame m169">
+            <img
+              src="./assets/foshan-data-03.jpg"
+              alt="赵志凌采访数据"
+              style="object-fit: cover; width: 100%; height: 100%;" />
+            <div class="caption-bar">
+              <span>赵志凌佛山行 · 播放量破 1000 万</span>
+              <span class="timecode">DATA</span>
+            </div>
+          </div>
+          <div class="body">
+            <div class="category">DATA / 爆款数据</div>
+            <h3>赵志凌佛山行系列采访</h3>
+            <p class="desc">
+              参与周星驰《功夫》"裁缝佬"赵志凌佛山行系列采访，
+              "佛山新闻"单条播放量超 1040 万，点赞超 10.4 万，系列累计播放超 1500 万。
+            </p>
+            <div class="meta">
+              <span>采访报道</span>
+              <span>1040万+ 播放</span>
+              <span>2026.08</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 采访董崇华 -->
+        <article class="foshan-card reveal">
+          <div class="frame m169">
+            <video
+              src="./assets/foshan-01-dong-chonghua.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/foshan-01-dong-chonghua.jpg"></video>
+            <div class="caption-bar">
+              <span>咏春传人 · 董崇华</span>
+              <span class="timecode">专访</span>
+            </div>
+            <div class="work-play" data-video="./assets/foshan-01-dong-chonghua.mp4"></div>
+          </div>
+          <div class="body">
+            <div class="category">INTERVIEW / 人物专访</div>
+            <h3>咏春传人董崇华专访</h3>
+            <p class="desc">
+              独立策划并剪辑咏春传承人董崇华专访，
+              从人物故事切入，呈现佛山武术文化。
+            </p>
+            <div class="meta">
+              <span>人物专访</span>
+              <span>长视频</span>
+              <span>2026.07</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 黄子君专访 -->
+        <article class="foshan-card reveal">
+          <div class="frame m169">
+            <video
+              src="./assets/foshan-03-huang-zijun-interview.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/foshan-03-huang-zijun-interview.jpg"></video>
+            <div class="caption-bar">
+              <span>5岁洪拳传承人 · 黄子君</span>
+              <span class="timecode">专访</span>
+            </div>
+            <div class="work-play" data-video="./assets/foshan-03-huang-zijun-interview.mp4"></div>
+          </div>
+          <div class="body">
+            <div class="category">INTERVIEW / 人物专访</div>
+            <h3>小小传承人黄子君专访</h3>
+            <p class="desc">
+              专访 5 岁洪拳传承人黄子君，"学武不怕苦，要保护妈妈和妹妹"，
+              单条播放量 3.3 万。
+            </p>
+            <div class="meta">
+              <span>人物专访</span>
+              <span>3.3万 播放</span>
+              <span>2026.08</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 黄子君喊话周星驰 -->
+        <article class="foshan-card reveal">
+          <div class="frame m169">
+            <video
+              src="./assets/foshan-02-huang-zijun-call.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/foshan-02-huang-zijun-call.jpg"></video>
+            <div class="caption-bar">
+              <span>喊话周星驰 · 我想演你的电影</span>
+              <span class="timecode">热点</span>
+            </div>
+            <div class="work-play" data-video="./assets/foshan-02-huang-zijun-call.mp4"></div>
+          </div>
+          <div class="body">
+            <div class="category">HOTSPOT / 热点人物</div>
+            <h3>5岁萌娃喊话周星驰</h3>
+            <p class="desc">
+              省级非遗传承人父女亮相佛山"西甲"，
+              5 岁萌娃一招一式传承百年洪拳，喊话周星驰。
+            </p>
+            <div class="meta">
+              <span>热点人物</span>
+              <span>2.9万 播放</span>
+              <span>2026.08</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 周星驰佛山行 -->
+        <article class="foshan-card reveal">
+          <div class="frame m169">
+            <video
+              src="./assets/foshan-07-chow-yun.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/foshan-07-chow-yun.jpg"></video>
+            <div class="caption-bar">
+              <span>周星驰《功夫女足》佛山宣传</span>
+              <span class="timecode">明星</span>
+            </div>
+            <div class="work-play" data-video="./assets/foshan-07-chow-yun.mp4"></div>
+          </div>
+          <div class="body">
+            <div class="category">STAR / 明星热点</div>
+            <h3>周星驰宣传《功夫女足》</h3>
+            <p class="desc">
+              周星驰佛山行宣传《功夫女足》，自曝请刘嘉玲出演要"下跪"，
+              单条播放量 13.3 万。
+            </p>
+            <div class="meta">
+              <span>明星热点</span>
+              <span>13.3万 播放</span>
+              <span>2026.08</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 周星驰求刘嘉玲出演 -->
+        <article class="foshan-card reveal">
+          <div class="frame m169">
+            <video
+              src="./assets/foshan-08-chow-carina.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/foshan-08-chow-carina.jpg"></video>
+            <div class="caption-bar">
+              <span>刘嘉玲回应 · 430穿梭机重聚</span>
+              <span class="timecode">明星</span>
+            </div>
+            <div class="work-play" data-video="./assets/foshan-08-chow-carina.mp4"></div>
+          </div>
+          <div class="body">
+            <div class="category">STAR / 明星热点</div>
+            <h3>刘嘉玲回应周星驰邀约</h3>
+            <p class="desc">
+              刘嘉玲许愿梁朝伟周星驰再合作，周星驰承诺《430穿梭机》原班人马重聚，
+              单条播放量 3.6 万。
+            </p>
+            <div class="meta">
+              <span>明星热点</span>
+              <span>3.6万 播放</span>
+              <span>2026.08</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 全红婵开球 -->
+        <article class="foshan-card reveal">
+          <div class="frame m169">
+            <video
+              src="./assets/foshan-05-quan-hongchan.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/foshan-05-quan-hongchan.jpg"></video>
+            <div class="caption-bar">
+              <span>全红婵现身"浙BA"开球</span>
+              <span class="timecode">热点</span>
+            </div>
+            <div class="work-play" data-video="./assets/foshan-05-quan-hongchan.mp4"></div>
+          </div>
+          <div class="body">
+            <div class="category">HOTSPOT / 热点人物</div>
+            <h3>全红婵开球后抱起小球迷</h3>
+            <p class="desc">
+              全红婵现身"浙BA"开球，抱起小球迷就跑，
+              网友：又有劲又有爱。独立剪辑完成，播放量 40.2 万。
+            </p>
+            <div class="meta">
+              <span>热点人物</span>
+              <span>40.2万 播放</span>
+              <span>2026.08</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08 流星雨 -->
+        <article class="foshan-card reveal">
+          <div class="frame m169">
+            <video
+              src="./assets/foshan-04-meteor-shower.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/foshan-04-meteor-shower.jpg"></video>
+            <div class="caption-bar">
+              <span>英仙座流星雨 · 佛山观测指南</span>
+              <span class="timecode">文旅</span>
+            </div>
+            <div class="work-play" data-video="./assets/foshan-04-meteor-shower.mp4"></div>
+          </div>
+          <div class="body">
+            <div class="category">CULTURE / 文旅热点</div>
+            <h3>英仙座流星雨极大期来了</h3>
+            <p class="desc">
+              佛山最佳观测点在三水、高明，错过要再等三年。
+              文旅热点类内容，播放量 7.6 万。
+            </p>
+            <div class="meta">
+              <span>文旅热点</span>
+              <span>7.6万 播放</span>
+              <span>2026.08</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 09 粤语口头禅（宽卡片） -->
+      <div class="work-grid-foshan" style="margin-top: var(--space-6);">
+        <article class="foshan-card foshan-card-wide reveal">
+          <div class="frame m169">
+            <video
+              src="./assets/foshan-06-cantonese.mp4"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="./assets/thumbs/foshan-06-cantonese.jpg"></video>
+            <div class="caption-bar">
+              <span>粤语文化 · 本土传播</span>
+              <span class="timecode">文化</span>
+            </div>
+            <div class="work-play" data-video="./assets/foshan-06-cantonese.mp4"></div>
+          </div>
+          <div class="body">
+            <div class="category">CULTURE / 方言文化</div>
+            <h3>粤语口头禅系列</h3>
+            <p class="desc">
+              立足佛山本土文化，用轻松有趣的方式传播粤语口头禅，
+              展现地方语言魅力与年轻一代的内容表达。
+            </p>
+            <div class="meta">
+              <span>方言文化</span>
+              <span>短视频</span>
+              <span>2026.08</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 数据展示条 -->
+      <div class="foshan-data reveal" style="margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 32px; background: rgba(247,243,236,0.04); border: 1px solid rgba(247,243,236,0.12); border-radius: 8px; font-family: var(--font-mono); color: var(--color-bg);">
+        <div style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 600; color: var(--color-accent-soft);">50+</div>
+          <div style="font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.1em; text-transform: uppercase;">产出视频</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 600; color: var(--color-accent-soft);">1500万+</div>
+          <div style="font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.1em; text-transform: uppercase;">赵志凌系列播放</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 600; color: var(--color-accent-soft);">40.2万</div>
+          <div style="font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.1em; text-transform: uppercase;">单条最高播放</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 32px; font-weight: 600; color: var(--color-accent-soft);">4+</div>
+          <div style="font-size: 11px; opacity: 0.7; margin-top: 4px; letter-spacing: 0.1em; text-transform: uppercase;">运营账号</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       About / 关于
+       ============================================================ -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-photo m169 reveal">
+          <!-- 📷 个人证件照 -->
+          <img src="./assets/profile-photo.jpg" alt="张天镱" />
+        </div>
+
+        <div class="about-text reveal">
+          <h2>
+            我是 张天镱，<br>
+            一个用 <em>内容</em> 连接人与故事的人。
+          </h2>
+          <p>
+            深圳大学风景园林专业在读，做过百丽时尚集团的短视频内容实习生，
+            也做过佛山传媒文旅集团的全媒体运营实习生。
+            从一双鞋的电商短视频，到一座城的采访报道，
+            我相信运营的本质是理解人、连接人、成就人。
+          </p>
+          <p>
+            在百丽，我用剪映与 AI 工具批量生产千川投放素材，
+            单条素材点击率达 5.91%，ROI 稳定在 3.6–5.4。
+            在佛山传媒，我一个人完成选题、找素材、剪辑、文案、排版与发布，
+            实习期间累计产出视频 50+ 条，赵志凌系列采访累计播放量超 1500 万。
+          </p>
+
+          <div class="skills">
+            <span class="skill">短视频剪辑</span>
+            <span class="skill">剪映 / Premiere</span>
+            <span class="skill">全媒体运营</span>
+            <span class="skill">选题策划</span>
+            <span class="skill">文案排版</span>
+            <span class="skill">AI 视频工具</span>
+            <span class="skill">千川投放素材</span>
+            <span class="skill">数据复盘</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Part 03 — 个人账号运营
+       ============================================================ -->
+  <section id="personal" style="background: var(--color-bg); padding: var(--space-10) 0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num reveal">03</div>
+        <div class="reveal">
+          <h2 class="sec-title">
+            个人账号 · <span class="accent">内容运营</span><br>
+            <span style="font-size: 0.6em; color: var(--color-ink-soft); font-style: italic;">Personal Accounts · Content Operations</span>
+          </h2>
+          <p class="sec-desc">
+            独立运营小红书与抖音账号，覆盖漫展互动、国乙内容、氛围感剪辑等垂类。
+            从选题策划、现场拍摄、后期剪辑到文案排版、评论运营全部独立完成，
+            三个账号累计点赞 25.8 万，多次产出播放量破 30 万的爆款内容。
+          </p>
+          <div class="sec-meta">
+            <span>Platforms<b>小红书 · 抖音</b></span>
+            <span>Role<b>独立创作者 / 运营</b></span>
+            <span>Output<b>短视频 · 漫展内容 · 明星剪辑</b></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 账号主页截图 -->
+      <div class="personal-accounts" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: var(--space-6);">
+        <article class="personal-card reveal" style="background: rgba(26,24,20,0.03); border: 1px solid rgba(26,24,20,0.08); border-radius: 8px; overflow: hidden;">
+          <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/account-xiaohongshu.png')">
+            <img src="./assets/account-xiaohongshu.png" alt="小红书账号主页" style="object-fit: cover; width: 100%; height: 100%;" />
+          </div>
+          <div style="padding: 24px; text-align: center;">
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 8px;">XIAOHONGSHU · 林来Linlay</div>
+            <h3 style="font-size: 20px; margin-bottom: 8px;">漫展互动 / 国乙内容</h3>
+            <div style="font-size: 32px; font-weight: 700; color: var(--color-ink); margin-bottom: 4px;">11万+</div>
+            <div style="font-size: 12px; color: var(--color-ink-soft); margin-bottom: 12px;">获赞与收藏</div>
+            <div style="font-size: 13px; color: var(--color-ink-soft); line-height: 1.5;">粉丝 1729 · 爆款 40万观看 / 4.5万点赞</div>
+          </div>
+        </article>
+
+        <article class="personal-card reveal" style="background: rgba(26,24,20,0.03); border: 1px solid rgba(26,24,20,0.08); border-radius: 8px; overflow: hidden;">
+          <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/account-douyin-a.png')">
+            <img src="./assets/account-douyin-a.png" alt="抖音账号主页 A" style="object-fit: cover; width: 100%; height: 100%;" />
+          </div>
+          <div style="padding: 24px; text-align: center;">
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 8px;">DOUYIN · 林来Linlay</div>
+            <h3 style="font-size: 20px; margin-bottom: 8px;">漫展 / COS / 二次元互动</h3>
+            <div style="font-size: 32px; font-weight: 700; color: var(--color-ink); margin-bottom: 4px;">8.6万+</div>
+            <div style="font-size: 12px; color: var(--color-ink-soft); margin-bottom: 12px;">累计获赞</div>
+            <div style="font-size: 13px; color: var(--color-ink-soft); line-height: 1.5;">粉丝 464 · 爆款 33.9万播放 / 6.4万点赞</div>
+          </div>
+        </article>
+
+        <article class="personal-card reveal" style="background: rgba(26,24,20,0.03); border: 1px solid rgba(26,24,20,0.08); border-radius: 8px; overflow: hidden;">
+          <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/account-douyin-b.png')">
+            <img src="./assets/account-douyin-b.png" alt="抖音账号主页 B" style="object-fit: cover; width: 100%; height: 100%;" />
+          </div>
+          <div style="padding: 24px; text-align: center;">
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 8px;">DOUYIN · 夏空不空</div>
+            <h3 style="font-size: 20px; margin-bottom: 8px;">氛围感视频 / 明星剪辑</h3>
+            <div style="font-size: 32px; font-weight: 700; color: var(--color-ink); margin-bottom: 4px;">6.2万+</div>
+            <div style="font-size: 12px; color: var(--color-ink-soft); margin-bottom: 12px;">累计获赞</div>
+            <div style="font-size: 13px; color: var(--color-ink-soft); line-height: 1.5;">粉丝 94 · 爆款 28万播放 / 4.8万点赞</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 爆款内容画廊 -->
+      <h3 class="reveal" style="margin-top: 64px; font-size: 20px; font-weight: 500; color: var(--color-ink); margin-bottom: 24px;">爆款内容 · 数据与封面</h3>
+      <div class="viral-gallery reveal" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;">
+
+        <article class="viral-card" style="background: rgba(26,24,20,0.03); border: 1px solid rgba(26,24,20,0.08); border-radius: 8px; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr;">
+            <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/viral-fu-officer-cover.png')">
+              <img src="./assets/viral-fu-officer-cover.png" alt="副官看这里封面" style="object-fit: cover; width: 100%; height: 100%;" />
+            </div>
+            <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/viral-fu-officer-data.png')">
+              <img src="./assets/viral-fu-officer-data.png" alt="副官看这里数据" style="object-fit: cover; width: 100%; height: 100%;" />
+            </div>
+          </div>
+          <div style="padding: 20px 24px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 6px;">DOUYIN · 林来Linlay</div>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">副官看这里</h4>
+            <p style="font-size: 13px; color: var(--color-ink-soft); line-height: 1.5; margin-bottom: 12px;">锁定《代号鸢》傅融高人气标签，特写+氛围灯光精准击中同人圈情感共鸣。</p>
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-ink);">33.9万播放 · 6.4万点赞 · 4523收藏 · 4794分享</div>
+          </div>
+        </article>
+
+        <article class="viral-card" style="background: rgba(26,24,20,0.03); border: 1px solid rgba(26,24,20,0.08); border-radius: 8px; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr;">
+            <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/viral-plastic-surgery-cover.png')">
+              <img src="./assets/viral-plastic-surgery-cover.png" alt="第一次知道这个问题还能这么回答封面" style="object-fit: cover; width: 100%; height: 100%;" />
+            </div>
+            <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/viral-plastic-surgery-data.png')">
+              <img src="./assets/viral-plastic-surgery-data.png" alt="第一次知道这个问题还能这么回答数据" style="object-fit: cover; width: 100%; height: 100%;" />
+            </div>
+          </div>
+          <div style="padding: 20px 24px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 6px;">XIAOHONGSHU · 林来Linlay</div>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">第一次知道这个问题还能这么回答</h4>
+            <p style="font-size: 13px; color: var(--color-ink-soft); line-height: 1.5; margin-bottom: 12px;">漫展趣味互动+花字特效，反套路回答制造反差笑点，收藏分享双高。</p>
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-ink);">40.8万观看 · 4.5万点赞 · 2064收藏 · 458分享</div>
+          </div>
+        </article>
+
+        <article class="viral-card" style="background: rgba(26,24,20,0.03); border: 1px solid rgba(26,24,20,0.08); border-radius: 8px; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr;">
+            <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/viral-queue-cover.png')">
+              <img src="./assets/viral-queue-cover.png" alt="不说了我先去排队了封面" style="object-fit: cover; width: 100%; height: 100%;" />
+            </div>
+            <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/viral-queue-data.png')">
+              <img src="./assets/viral-queue-data.png" alt="不说了我先去排队了数据" style="object-fit: cover; width: 100%; height: 100%;" />
+            </div>
+          </div>
+          <div style="padding: 20px 24px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 6px;">XIAOHONGSHU · 林来Linlay</div>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">不说了我先去排队了</h4>
+            <p style="font-size: 13px; color: var(--color-ink-soft); line-height: 1.5; margin-bottom: 12px;">以漫展排队高频场景切入，谐音梗+花字特效打造身份认同内容。</p>
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-ink);">5.8万观看 · 8765点赞 · 1478收藏 · 404分享</div>
+          </div>
+        </article>
+
+        <article class="viral-card" style="background: rgba(26,24,20,0.03); border: 1px solid rgba(26,24,20,0.08); border-radius: 8px; overflow: hidden;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr;">
+            <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/viral-stranger-cover.png')">
+              <img src="./assets/viral-stranger-cover.png" alt="好像看到了一个认不到的人封面" style="object-fit: cover; width: 100%; height: 100%;" />
+            </div>
+            <div class="m169" style="cursor: pointer;" onclick="openLightbox('./assets/viral-stranger-data.png')">
+              <img src="./assets/viral-stranger-data.png" alt="好像看到了一个认不到的人数据" style="object-fit: cover; width: 100%; height: 100%;" />
+            </div>
+          </div>
+          <div style="padding: 20px 24px;">
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--color-accent); letter-spacing: 0.1em; margin-bottom: 6px;">DOUYIN · 夏空不空</div>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">好像看到了一个认不到的人</h4>
+            <p style="font-size: 13px; color: var(--color-ink-soft); line-height: 1.5; margin-bottom: 12px;">海边外景+冷色调电影感滤镜，风景园林专业构图让人物与环境深度融合。</p>
+            <div style="font-family: var(--font-mono); font-size: 12px; color: var(--color-ink);">28万播放 · 4.8万点赞 · 1917收藏 · 46.53%完播率</div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="personal-summary reveal" style="margin-top: 40px; padding: 28px 32px; background: var(--color-ink); color: var(--color-bg); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 12px; opacity: 0.7; letter-spacing: 0.1em; margin-bottom: 6px;">TOTAL PERFORMANCE</div>
+          <div style="font-size: 22px; font-weight: 600;">三个账号累计获赞 <span style="color: var(--color-accent);">25.8 万</span>，代表作播放量合计破 <span style="color: var(--color-accent);">100 万</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Footer / 联系
+       ============================================================ -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <h2 class="footer-headline reveal">
+        让我们<br>
+        聊聊 <em>下一个画面</em>。
+      </h2>
+
+      <div class="footer-contact">
+        <div class="footer-contact-item reveal">
+          <div class="label">EMAIL · 邮箱</div>
+          <div class="value">
+            <!-- ✏️ 修改成你的邮箱 -->
+            <a href="mailto:linlayz0703@outlook.com">linlayz0703@outlook.com</a>
+          </div>
+        </div>
+        <div class="footer-contact-item reveal">
+          <div class="label">PHONE · 电话</div>
+          <div class="value">
+            <!-- ✏️ 修改成你的电话 -->
+            <a href="tel:18029240564">18029240564</a>
+          </div>
+        </div>
+        <div class="footer-contact-item reveal">
+          <div class="label">WECHAT · 微信</div>
+          <div class="value">
+            <!-- ✏️ 修改成你的微信号 -->
+            私信获取
+          </div>
+        </div>
+        <div class="footer-contact-item reveal">
+          <div class="label">SOCIAL · 社交平台</div>
+          <div class="value">
+            <!-- ✏️ 修改成你的社交链接 -->
+            <a href="#" target="_blank">小红书 @林来linlay</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           二维码分享区 — 部署上线后，HR扫码即可访问
+           ============================================================ -->
+      <div class="footer-qr reveal">
+        <div class="qr-text">
+          <div class="qr-label">SCAN TO VIEW · 扫码访问</div>
+          <div class="qr-title">把这份作品集<br>分享给 HR 👇</div>
+          <div class="qr-hint">
+            部署上线后，点击右侧按钮即可生成<br>
+            当前页面链接的二维码，用于纸质简历。
+          </div>
+          <div class="qr-actions">
+            <button class="qr-btn" id="generateQrBtn">生成二维码</button>
+            <button class="qr-btn qr-btn-ghost" id="copyUrlBtn">复制链接</button>
+          </div>
+        </div>
+        <div class="qr-code-wrap">
+          <div id="qrcode" class="qr-code"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2024 — 张天镱 · ALL RIGHTS RESERVED</div>
+        <div>PORTFOLIO · VOL.01</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       Modal — 点击播放
+       ============================================================ -->
+  <div class="modal" id="modal">
+    <div class="modal-inner">
+      <button class="modal-close" id="modalClose">关闭</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       滚动渐入动画
+       ============================================================ */
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -50px 0px' }
+    );
+    reveals.forEach((el) => io.observe(el));
+
+    /* ============================================================
+       严格16:9 — 为每个媒体框生成模糊填充背景（用封面图/图片自身）
+       ============================================================ */
+    document.querySelectorAll('.m169').forEach((frame) => {
+      const media = frame.querySelector('video, img');
+      if (!media) return;
+      let src = media.tagName === 'VIDEO'
+        ? media.getAttribute('poster')
+        : (media.getAttribute('src') || media.currentSrc);
+      if (!src) return;
+      const bg = document.createElement('div');
+      bg.className = 'blur-bg';
+      bg.style.backgroundImage = 'url("' + src + '")';
+      frame.insertBefore(bg, frame.firstChild);
+    });
+
+    /* ============================================================
+       视频 Hover 自动预览
+       ============================================================ */
+    document.querySelectorAll('.work-card video, .foshan-card video').forEach((v) => {
+      const parent = v.closest('.work-card, .foshan-card');
+      parent.addEventListener('mouseenter', () => {
+        v.play().catch(() => {});
+      });
+      parent.addEventListener('mouseleave', () => {
+        v.pause();
+        v.currentTime = 0;
+      });
+    });
+
+    /* ============================================================
+       点击作品 — 弹出大图/视频 Modal
+       ============================================================ */
+    /* ============================================================
+       视频加载器 — 把整个文件取到内存后播放
+       用途：当前静态服务器不支持 Range 分段请求，iOS Safari / 手机 Chrome
+             会直接报错（表现为"没有网络"）。整文件加载可绕开该限制。
+             视频体积 0.4–3.8MB，流量下 1–3 秒完成。
+       ============================================================ */
+    function loadVideoBlob(url, onProgress) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', url, true);
+        xhr.responseType = 'blob';
+        xhr.onprogress = (e) => {
+          if (e.loaded) onProgress(e.loaded, e.total || 0);
+        };
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300 && xhr.response) {
+            const blob = (xhr.response.type === 'video/mp4')
+              ? xhr.response
+              : new Blob([xhr.response], { type: 'video/mp4' });
+            resolve(URL.createObjectURL(blob));
+          } else {
+            reject(new Error('HTTP ' + xhr.status));
+          }
+        };
+        xhr.onerror = () => reject(new Error('network error'));
+        xhr.send();
+      });
+    }
+
+    const modal = document.getElementById('modal');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+
+    document.querySelectorAll('.work-play').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const videoSrc = btn.dataset.video;
+        const imageSrc = btn.dataset.image;
+        modalBody.innerHTML = '';
+        if (videoSrc) {
+          // 加载中提示：避免用户以为"打不开"
+          const tip = document.createElement('div');
+          tip.className = 'modal-loading-tip';
+          tip.textContent = '视频加载中…';
+          tip.style.cssText = 'padding:60px 20px;text-align:center;color:#f7f3ec;font-size:14px;letter-spacing:.08em;opacity:.75;';
+          modalBody.appendChild(tip);
+
+          const v = document.createElement('video');
+          v.controls = true;
+          v.autoplay = true;
+          v.playsInline = true;
+          v.setAttribute('playsinline', '');
+          v.setAttribute('webkit-playsinline', 'true');
+          v.preload = 'auto';
+          // 严格 16:9
+          v.style.width = '100%';
+          v.style.maxHeight = '78vh';
+          v.style.aspectRatio = '16 / 9';
+          v.style.objectFit = 'contain';
+          v.style.background = '#000';
+          v.style.borderRadius = '8px';
+          v.style.display = 'block';
+          modalBody.appendChild(v);
+
+          const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+          let usedBlob = false;
+
+          const attach = (src) => {
+            v.src = src;
+            v.load();
+            v.play().catch(() => {});
+          };
+          const showOpenLink = () => {
+            tip.innerHTML = '此设备无法直接播放 · <a href="' + videoSrc +
+              '" target="_blank" rel="noopener" style="color:#b85c38;text-decoration:underline;">点此在新窗口打开视频</a>';
+          };
+          const tryBlob = () => {
+            usedBlob = true;
+            loadVideoBlob(videoSrc, (loaded, total) => {
+              tip.textContent = total
+                ? '正在加载视频… ' + Math.round(loaded / total * 100) + '%'
+                : '正在加载视频… ' + Math.round(loaded / 1024) + ' KB';
+            }).then((url) => {
+              v._objectUrl = url;
+              attach(url);
+            }).catch(showOpenLink);
+          };
+
+          // 加载出第一帧就移除提示
+          v.addEventListener('loadeddata', () => {
+            if (tip.parentNode) tip.remove();
+          });
+          v.addEventListener('error', () => {
+            if (!usedBlob) tryBlob(); else showOpenLink();
+          });
+
+          // 手机（iOS Safari / 手机 Chrome）强制要求 Range 支持，
+          // 服务器不支持 → 直接走整文件内存加载；桌面端保持直连更省流量
+          if (isTouch) {
+            tryBlob();
+          } else {
+            attach(videoSrc);
+            // 桌面兜底：3.5 秒仍未出画面也转内存加载
+            setTimeout(() => {
+              if (!usedBlob && v.readyState === 0) tryBlob();
+            }, 3500);
+          }
+        } else if (imageSrc) {
+          const img = document.createElement('img');
+          img.src = imageSrc;
+          img.style.width = '100%';
+          img.style.maxHeight = '78vh';
+          img.style.objectFit = 'contain';
+          img.style.borderRadius = '8px';
+          modalBody.appendChild(img);
+        }
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('open');
+      // 暂停并释放视频，避免后台继续下载
+      modalBody.querySelectorAll('video').forEach((v) => {
+        try {
+          v.pause();
+          if (v._objectUrl) { URL.revokeObjectURL(v._objectUrl); v._objectUrl = null; }
+          v.removeAttribute('src'); v.load();
+        } catch (err) {}
+      });
+      modalBody.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    /* 图片灯箱 — 数据截图放大查看 */
+    function openLightbox(imageSrc) {
+      modalBody.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = imageSrc;
+      img.style.width = '100%';
+      img.style.maxWidth = '900px';
+      img.style.borderRadius = '8px';
+      img.style.display = 'block';
+      img.style.margin = '0 auto';
+      modalBody.appendChild(img);
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* ============================================================
+       导航栏 — 当前章节高亮（可选增强）
+       ============================================================ */
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navLinks = document.querySelectorAll('.nav-menu a');
+    const navIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((link) => {
+              link.style.color = link.getAttribute('href') === '#' + id
+                ? 'var(--color-accent)'
+                : '';
+            });
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    sections.forEach((s) => navIO.observe(s));
+
+    /* ============================================================
+       二维码生成 + 复制链接
+       ============================================================ */
+    const qrcodeEl = document.getElementById('qrcode');
+    const qrWrap = document.querySelector('.qr-code-wrap');
+    const generateBtn = document.getElementById('generateQrBtn');
+    const copyBtn = document.getElementById('copyUrlBtn');
+
+    function showToast(msg) {
+      const t = document.createElement('div');
+      t.className = 'qr-success';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2200);
+    }
+
+    function generateQr() {
+      // 部署前/本地 file:// 打开时，二维码里写你的部署链接即可。
+      // 部署上线后会自动用 window.location.href
+      const url = window.location.protocol === 'file:'
+        ? prompt(
+            '当前是本地预览，window.location.href 不可分享。\n' +
+            '请粘贴你部署后的网址（例如 https://xxx.vercel.app）：',
+            ''
+        )
+        : window.location.href;
+
+      if (!url) return;
+
+      qrcodeEl.innerHTML = '';
+      qrWrap.classList.add('has-code');
+
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrcodeEl, {
+          text: url,
+          width: 200,
+          height: 200,
+          colorDark: '#1a1814',
+          colorLight: '#f7f3ec',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        showToast('二维码已生成 · 长按可保存');
+      } else {
+        qrcodeEl.innerHTML = '<a href="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(url) + '" target="_blank">点击查看二维码</a>';
+      }
+    }
+
+    function copyUrl() {
+      const url = window.location.href;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(
+          () => showToast('链接已复制 · 可粘贴到简历'),
+          () => fallbackCopy(url)
+        );
+      } else {
+        fallbackCopy(url);
+      }
+    }
+
+    function fallbackCopy(url) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('链接已复制 · 可粘贴到简历');
+      } catch {
+        showToast('复制失败 · 请手动复制地址栏链接');
+      }
+      ta.remove();
+    }
+
+    if (generateBtn) generateBtn.addEventListener('click', generateQr);
+    if (copyBtn) copyBtn.addEventListener('click', copyUrl);
+  </script>
+
+</body>
+</html>
